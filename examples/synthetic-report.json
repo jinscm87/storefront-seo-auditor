@@ -1,0 +1,80 @@
+{
+  "target": "https://example.test/",
+  "user_agent": "StorefrontSEOAuditor/0.1.0",
+  "findings": [
+    {
+      "severity": "error",
+      "code": "sitemap_unavailable",
+      "url": "https://example.test/sitemap.xml",
+      "detail": "HTTP 403: Forbidden"
+    },
+    {
+      "severity": "error",
+      "code": "url_unavailable",
+      "url": "https://example.test/missing",
+      "detail": "HTTP 404: Not Found"
+    },
+    {
+      "severity": "info",
+      "code": "limitations",
+      "url": "https://example.test/",
+      "detail": "Raw HTTP/HTML only. No JS rendering, robot impersonation, search-engine verification, or ranking guarantee."
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://example.test/robots.txt",
+      "final_url": "https://example.test/robots.txt",
+      "kind": "robots",
+      "status": 200,
+      "error": ""
+    },
+    {
+      "url": "https://example.test/",
+      "final_url": "https://example.test/",
+      "kind": "page",
+      "status": 200,
+      "error": ""
+    },
+    {
+      "url": "https://example.test/sitemap.xml",
+      "final_url": "https://example.test/sitemap.xml",
+      "kind": "sitemap",
+      "status": 403,
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://example.test/missing",
+      "final_url": "https://example.test/missing",
+      "kind": "link",
+      "status": 404,
+      "error": "Not Found"
+    }
+  ],
+  "crawler_policy": {
+    "Googlebot": "allowed by robots.txt",
+    "Bingbot": "allowed by robots.txt",
+    "OAI-SearchBot": "allowed by robots.txt",
+    "Claude-SearchBot": "allowed by robots.txt"
+  },
+  "pages": [
+    {
+      "url": "https://example.test/",
+      "final_url": "https://example.test/",
+      "title": "Demo Store",
+      "description": "Synthetic test storefront",
+      "canonical": [
+        "https://example.test/"
+      ],
+      "robots": "",
+      "h1_count": 1
+    }
+  ],
+  "sitemap_urls": 0,
+  "sampled_links": 1,
+  "counts": {
+    "error": 2,
+    "warning": 0,
+    "info": 1
+  }
+}
